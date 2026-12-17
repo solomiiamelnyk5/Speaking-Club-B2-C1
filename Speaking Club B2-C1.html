@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Speaking Club B2-C1</title>
+<meta name="claude:search" content="A study workspace for an English speaking club. A home page with a welcome, Miro and Zoom links, and one page per session with a reading or video link, flashcards and vocabulary exercises with answer keys. Looks like a clean quiz app, similar to Quizlet.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0a092d;--card:#2e3356;--ink:#fff;--mute:#a9b1d0;--line:#434b78;--acc:#a8b3ff;--accink:#0a092d;--ok:#5fd18f;--okbg:#17483a;--bad:#ff8a80;--badbg:#5a2a3e;--sel:#3b4370;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.15;margin:0}
+a{color:inherit}
+header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+nav{max-width:760px;margin:auto;display:flex;gap:6px;padding:10px 16px;flex-wrap:wrap;align-items:center}
+nav b{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;margin-right:10px;white-space:nowrap}
+nav a{text-decoration:none;padding:6px 12px;border-radius:99px;white-space:nowrap;color:var(--mute)}
+nav a.on{background:var(--acc);color:var(--accink);font-weight:600}
+.dd{position:relative}
+.ddb{font:inherit;background:none;border:0;color:var(--mute);padding:6px 12px;border-radius:99px;cursor:pointer}
+.ddb.on{background:var(--acc);color:var(--accink);font-weight:600}
+.ddm{display:none;position:absolute;top:100%;left:0;min-width:240px;max-height:60vh;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px;z-index:20;flex-direction:column}
+.dd:hover .ddm,.dd.open .ddm{display:flex}
+.ddm a{border-radius:8px;white-space:normal}
+.ddm a:hover{background:var(--acc);color:var(--accink)}
+.dd:hover .ddb,.dd.open .ddb{background:var(--acc);color:var(--accink);font-weight:600}
+main{max-width:760px;margin:auto;padding:24px 16px 80px}
+.hero h1{font-size:clamp(2rem,7vw,3.2rem);font-weight:800}
+.hero p{font-size:1.1rem;max-width:56ch;color:var(--mute)}
+.links{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 8px}
+.btn{font:inherit;font-weight:600;border:2px solid var(--ink);background:var(--card);color:var(--ink);padding:9px 16px;border-radius:10px;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:var(--accink)}
+.btn.ok{background:var(--ok);border-color:var(--ok);color:#0a092d}
+.btn.ghost{border-color:var(--line)}
+.btn.off{opacity:.5;pointer-events:none}
+.btn:focus-visible,.chip:focus-visible,.card:focus-visible,.opt:focus-visible,.slot:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.list{display:grid;gap:10px;margin-top:14px}
+.srow{display:block;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.srow:hover{border-color:var(--acc)}
+.srow small,.sm{color:var(--mute);font-size:.9rem}
+.theme{font-size:clamp(1.8rem,6vw,2.6rem);font-weight:800;margin:4px 0 12px}
+.mat{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--acc);color:var(--accink);padding:14px 16px;border-radius:12px;margin:14px 0 28px}
+.mat .btn{border-color:var(--accink);background:transparent;color:var(--accink)}
+section.ex{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:0 0 20px}
+section.ex h2{font-size:1.3rem;margin-bottom:4px}
+.how{color:var(--mute);margin:0 0 14px}
+.meter{height:6px;background:var(--line);border-radius:9px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--ok);transition:width .3s}
+.scene{perspective:1100px;margin:14px 0}
+.card{position:relative;min-height:230px;cursor:pointer;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.4,.2,.2,1);user-select:none}
+.card.flip{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:14px;background:var(--acc);color:var(--accink);padding:24px 20px;display:flex;flex-direction:column;justify-content:center;gap:12px;text-align:center}
+.face.bk{transform:rotateY(180deg)}
+.card .def{font-weight:600}
+.card .gap{font-size:1.1rem}
+.card .big{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:1.7rem}
+.card .hint{position:absolute;bottom:8px;left:0;right:0;font-size:.75rem;opacity:.6}
+.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.q{padding:12px 0;border-top:1px solid var(--line)}
+.q:first-of-type{border-top:0}
+.q p{margin:0 0 8px}
+.blank{display:inline-block;min-width:90px;border-bottom:2px solid var(--ink);text-align:center;font-weight:600;padding:0 4px}
+.opts{display:flex;gap:8px;flex-wrap:wrap}
+.opt{font:inherit;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:7px 12px;cursor:pointer}
+.opt.sel{border-color:var(--ink);background:var(--sel)}
+.ok{color:var(--ok)}.bad{color:var(--bad)}
+.opt.good,.good{background:var(--okbg);border-color:var(--ok);color:var(--ok)}
+.opt.wrong,.wrong{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+.key{margin-top:6px;font-weight:600}
+.key .bad{text-decoration:line-through;font-weight:400}
+.mgrid{display:grid;gap:8px}
+.mrow{display:grid;grid-template-columns:1fr 1.1fr;gap:10px;align-items:center}
+.slot{min-height:42px;border:2px dashed var(--line);border-radius:10px;padding:4px;display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+.slot.over{border-color:var(--acc);background:var(--sel)}
+.chip{display:inline-block;background:var(--sel);border:2px solid var(--line);border-radius:9px;padding:5px 10px;cursor:grab;touch-action:none}
+.chip.pick{border-color:var(--ink)}
+.pool{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0;padding:10px;border-radius:10px;background:var(--bg);min-height:50px}
+.pool.over{outline:2px dashed var(--acc)}
+input[type=text],textarea{font:inherit;width:100%;padding:9px 12px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+input[type=text]:focus,textarea:focus{outline:none;border-color:var(--acc)}
+textarea{min-height:64px;resize:vertical}
+.actions{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap;align-items:center}
+.score{font-weight:600}
+.back{display:inline-block;margin-bottom:10px;color:var(--mute);text-decoration:none}
+.deckrow{display:flex;align-items:center;gap:8px}
+.deckrow .scene{flex:1;min-width:0}
+.arr{flex:none;width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:1.7rem;line-height:1;cursor:pointer;padding:0 0 3px}
+.arr:hover{background:var(--acc);color:var(--accink);border-color:var(--acc)}
+.arr:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.scene.out{animation:cOut .23s ease-in forwards}
+.scene.in{animation:cIn .3s ease-out}
+@keyframes cOut{to{transform:translateX(calc(var(--dx)*-80px)) rotate(calc(var(--dx)*-6deg));opacity:0}}
+@keyframes cIn{from{transform:translateX(calc(var(--dx)*80px)) rotate(calc(var(--dx)*6deg));opacity:0}}
+@media(max-width:520px){.mrow{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header><nav id="nav"></nav></header>
+<main id="app"></main>
+<script>
+/* ===== SETTINGS: edit these ===== */
+const CLUB={name:"Speaking Club B2-C1",miro:"https://miro.com/app/board/uXjVEGrWI8w=/",zoom:"",
+ welcome:"Welcome to the speaking club! Before each session you’ll get a reading or video on the topic and a short list of phrases. Review them here, try to memorise them, and use them in the discussion."};
+
+/* ===== SESSIONS: each one becomes its own page ===== */
+const SESSIONS=[{
+ id:"remakes",date:"19 December",short:"19/12",theme:"Back to Hogwarts",
+ material:{label:"Article: Why HBO is rebooting Harry Potter now",url:"https://maryandblake.com/why-hbo-is-rebooting-harry-potter-now/"},
+ phrases:[
+ {p:"with hindsight",core:"hindsight",def:"understanding something better by looking back after it has happened",gap:"____, it’s clear that the original films made some risky creative choices."},
+ {p:"give more room",core:"more room",def:"allow more space or time for something to develop",gap:"A TV series can ____ to secondary characters."},
+ {p:"adaptation value",core:"adaptation value",def:"the extra worth a new version of a story brings compared with the original",gap:"A new series has to prove its ____ and offer more than the books and films did."},
+ {p:"a valuable asset",core:"valuable asset",def:"something very useful or worth a lot to a company",gap:"A loyal fan base is ____ for any studio."},
+ {p:"a safe bet",core:"safe bet",def:"something that is very likely to succeed",gap:"Studios often choose established franchises because they are ____."},
+ {p:"a new entry point",core:"entry point",def:"a way for newcomers to get into a story or series",gap:"The series could give younger viewers ____ into the wizarding world."},
+ {p:"a fresh perspective",core:"fresh perspective",def:"a new and different way of seeing something",gap:"The new director wants to bring ____ to the original story."},
+ {p:"stay faithful to the source material",core:"faithful",def:"not change too much from the original book, game or film",gap:"Fans want the series to ____."},
+ {p:"a burden of proof",core:"burden of proof",def:"the responsibility to show that something is true or worthwhile",gap:"The new series has ____: it must show why it deserves to exist."}],
+ choose:[
+ ["Studios often choose established franchises because they are ___.","a safe bet","a fresh perspective"],
+ ["A new adaptation should offer more than nostalgia. It needs to demonstrate its ___.","adaptation value","a burden of proof"],
+ ["The new series could give younger viewers ___ into the wizarding world.","a new entry point","a valuable asset"],
+ ["A television format might ___ to secondary characters to develop.","give more room","stay faithful to the source material"],
+ ["The new director wants to bring ___ to the original story.","a fresh perspective","hindsight"],
+ ["___, it’s easy to see why the first reboot attempt failed.","with hindsight","a safe bet"],
+ ["The franchise is ___ for the company: it brings in money year after year.","a valuable asset","a new entry point"],
+ ["Fans will be upset if the show doesn’t ___.","stay faithful to the source material","give more room"],
+ ["The series carries ___: it has to justify why it should exist.","a burden of proof","a safe bet"]],
+ match:[["With","hindsight"],["Give more","room"],["Adaptation","value"],["A valuable","asset"],["A safe","bet"],["A new","entry point"],["A fresh","perspective"],["Stay faithful","to the source material"],["A burden","of proof"]],
+ guess:[
+ ["Looking back, a director realises that the first film made mistakes that were only obvious later.","hindsight"],
+ ["A new series introduces characters and storylines that were barely explored in the films.","more room"],
+ ["A new version has to offer something beyond what the original already gave audiences; this is the reason it’s worth making.","adaptation value"],
+ ["A franchise has a large, established audience and significant commercial potential.","valuable asset"],
+ ["A studio makes another Batman film instead of financing an original superhero story.","safe bet"],
+ ["A show helps younger viewers who have never seen the films to start with the story.","entry point"],
+ ["A director wants to reinterpret a familiar story without copying previous adaptations.","fresh perspective"],
+ ["An adaptation keeps the plot, characters and tone of the books unchanged.","faithful"],
+ ["A reboot is expected to show that it’s needed, and the responsibility to convince sceptical fans lies with its creators.","burden of proof"]],
+ rewrite:[
+ ["Looking back, we can understand why the original films made certain creative decisions.","with hindsight"],
+ ["The series should explore secondary characters in greater depth.","give more room"],
+ ["The new series needs to show that it offers something the original films didn’t.","adaptation value"],
+ ["The franchise is extremely important to the company’s business strategy.","a valuable asset"],
+ ["Studios prefer familiar franchises because they are less likely to lose money.","a safe bet"],
+ ["The show could help younger viewers get into the story for the first time.","a new entry point"],
+ ["The director wants to approach the story in a new and different way.","a fresh perspective"],
+ ["The new adaptation should not change too much from the original books.","stay faithful to the source material"],
+ ["The creators must convince sceptical fans that a reboot is worth making.","a burden of proof"]]
+}];
+
+/* ===== helpers ===== */
+const $=(s,r=document)=>r.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const norm=s=>s.toLowerCase().replace(/[’']/g,"'").replace(/[^a-z\s']/g," ").replace(/\s+/g," ").trim();
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const link=(u,t,cls="")=>u?`<a class="btn ${cls}" href="${esc(u)}" target="_blank" rel="noopener">${t}</a>`:`<span class="btn ${cls} off" title="Link coming soon">${t}</span>`;
+
+/* ===== pages ===== */
+function renderNav(cur){
+ $("#nav").innerHTML=`<b>${esc(CLUB.name)}</b><a href="#home" class="${cur==="home"?"on":""}">Home</a>`+`<div class="dd"><button class="ddb ${SESSIONS.some(s=>s.id===cur)?"on":""}" aria-haspopup="true">Sessions ▾</button><div class="ddm">`+SESSIONS.map(s=>`<a href="#${s.id}" class="${cur===s.id?"on":""}">${esc(s.short)} - ${esc(s.theme)}</a>`).join("")+`</div></div>`;
+ const dd=$(".dd");$(".ddb",dd).onclick=e=>{e.stopPropagation();dd.classList.toggle("open")};document.onclick=()=>dd.classList.remove("open");
+}
+function home(){
+ renderNav("home");
+ $("#app").innerHTML=`<div class="hero"><h1>${esc(CLUB.name)}</h1><p>${esc(CLUB.welcome)}</p>
+ <div class="links">${link(CLUB.miro,"Open Miro board","pri")}${link(CLUB.zoom,"Join on Zoom")}</div></div>
+ <h2 style="margin-top:32px;font-size:1.3rem">Sessions</h2><div class="list">`+SESSIONS.map(s=>`<a class="srow" href="#${s.id}"><b>${esc(s.theme)}</b> <small>· ${esc(s.date)}</small><br><small>${s.phrases.length} phrases</small></a>`).join("")+`</div>`;
+}
+function session(s){
+ renderNav(s.id);
+ $("#app").innerHTML=`<a class="back" href="#home">‹ Home</a><div class="sm">${esc(s.date)}</div><h1 class="theme">${esc(s.theme)}</h1>
+ <div class="mat"><span>${esc(s.material.label)}</span>${link(s.material.url,"Open material")}</div>
+ <section class="ex"><h2>Flashcards</h2><p class="how">Read the definition and the gap, think of the phrase, then flip the card.</p><div id="fc"></div></section>
+ <section class="ex"><h2>1. Choose the correct expression</h2><p class="how">Pick the expression that fits each sentence.</p><div id="e1"></div></section>
+ <section class="ex"><h2>2. Spot the collocation</h2><p class="how">Drag each ending to its beginning (or tap an ending, then tap a slot).</p><div id="e2"></div></section>
+ <section class="ex"><h2>3. Which expression am I describing?</h2><p class="how">Read the situation and type the expression that describes it.</p><div id="e3"></div></section>
+ <section class="ex"><h2>4. Rewrite without changing the meaning</h2><p class="how">Rewrite each sentence using the expression in brackets. Say your sentences aloud in the club.</p><div id="e4"></div></section>`;
+ flash($("#fc"),s.phrases);choose($("#e1"),s.choose);match($("#e2"),s.match);guess($("#e3"),s.guess);rewrite($("#e4"),s.rewrite);
+ scrollTo(0,0);
+}
+
+/* ===== flashcards ===== */
+function flash(el,ph){
+ let i=0;const known=new Set();
+ let busy=false,enter=0;
+ const go=d=>{if(busy)return;busy=true;const sc=$(".scene",el);sc.style.setProperty("--dx",d);sc.classList.add("out");setTimeout(()=>{i=(i+d+ph.length)%ph.length;enter=d;busy=false;draw()},230)};
+ const draw=()=>{
+  const c=ph[i];
+  el.innerHTML=`<p class="sm">Known: ${known.size} / ${ph.length}${known.size===ph.length?" · all known, nice work!":""}</p><div class="meter"><i style="width:${known.size/ph.length*100}%"></i></div>
+  <div class="deckrow"><button class="arr" id="pv" aria-label="Previous card">‹</button>
+  <div class="scene"><div class="card" tabindex="0" role="button" aria-label="Flip card"><div class="face"><div class="def">${esc(c.def)}</div><div class="gap">${esc(c.gap)}</div><span class="hint">click to flip</span></div><div class="face bk"><div class="big">${esc(c.p)}</div></div></div></div>
+  <button class="arr" id="nx" aria-label="Next card">›</button></div>
+  <p class="sm" style="text-align:center;margin:0 0 12px">Card ${i+1} of ${ph.length}${known.has(i)?" · marked as known":""}</p>
+  <div class="row"><button class="btn ok" id="kn">I know it ✓</button><button class="btn ghost" id="rs">Reset</button></div>`;
+  if(enter){const sc=$(".scene",el);sc.style.setProperty("--dx",enter);sc.classList.add("in");enter=0}
+  const cd=$(".card",el);cd.onclick=()=>cd.classList.toggle("flip");
+  cd.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();cd.click()}else if(e.key==="ArrowLeft")go(-1);else if(e.key==="ArrowRight")go(1)};
+  $("#pv",el).onclick=()=>go(-1);
+  $("#nx",el).onclick=()=>go(1);
+  $("#kn",el).onclick=()=>{known.add(i);go(1)};
+  $("#rs",el).onclick=()=>{known.clear();i=0;draw()};
+ };draw();
+}
+
+/* ===== 1. choose ===== */
+function choose(el,items){
+ const opts=items.map(it=>shuffle([it[1],it[2]])),pick=items.map(()=>null);let done=false;
+ const draw=()=>{
+  el.innerHTML=items.map((it,i)=>{
+   const [t,ok]=it,p=pick[i],right=p===ok;
+   const parts=t.split("___");
+   const fill=done?(right?`<span class="blank ok">${esc(ok)}</span>`:`<span class="blank bad">${p?`<s>${esc(p)}</s> `:"—"}</span> <span class="blank ok">${esc(ok)}</span>`):`<span class="blank">${p?esc(p):"&nbsp;"}</span>`;
+   return `<div class="q"><p>${i+1}. ${esc(parts[0])}${fill}${esc(parts[1]||"")}</p>${done?"":`<div class="opts">${opts[i].map(o=>`<button class="opt ${p===o?"sel":""}" data-i="${i}" data-o="${esc(o)}">${esc(o)}</button>`).join("")}</div>`}</div>`}).join("")+
+  `<div class="actions">${done?`<span class="score">Score: ${items.filter((it,i)=>pick[i]===it[1]).length} / ${items.length}</span><button class="btn" id="re">Try again</button>`:`<button class="btn pri" id="ck">Check answers</button>`}</div>`;
+  el.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{pick[+b.dataset.i]=b.dataset.o;draw()});
+  const ck=$("#ck",el);if(ck)ck.onclick=()=>{done=true;draw()};
+  const re=$("#re",el);if(re)re.onclick=()=>{pick.fill(null);done=false;draw()};
+ };draw();
+}
+
+/* ===== 2. matching ===== */
+function match(el,pairs){
+ let order=shuffle(pairs.map((_,i)=>i)),slots=pairs.map(()=>null),sel=null,done=false;
+ const place=(j,i)=>{const o=slots.indexOf(j);if(o>-1)slots[o]=null;slots[i]=j;sel=null;draw()};
+ const unplace=j=>{const o=slots.indexOf(j);if(o>-1)slots[o]=null;sel=null;draw()};
+ const chip=j=>`<span class="chip ${sel===j?"pick":""}" ${done?"":`draggable="true" tabindex="0" data-j="${j}"`}>${esc(pairs[j][1])}</span>`;
+ const draw=()=>{
+  const free=order.filter(j=>!slots.includes(j));
+  el.innerHTML=`<div class="mgrid">`+pairs.map((p,i)=>{
+   const j=slots[i],good=j===i;
+   const cls=done?(good?"good":"wrong"):"";
+   return `<div class="mrow"><span>${i+1}. ${esc(p[0])}</span><div class="slot ${cls}" data-i="${i}" tabindex="0">${j!=null?chip(j):""}${done&&!good?`<span class="key ok">→ ${esc(p[1])}</span>`:""}</div></div>`}).join("")+`</div>
+  ${done?"":`<div class="pool" id="pool">${free.map(chip).join("")||'<span class="sm">All placed. Check your answers.</span>'}</div>`}
+  <div class="actions">${done?`<span class="score">Score: ${slots.filter((j,i)=>j===i).length} / ${pairs.length}</span><button class="btn" id="re">Try again</button>`:`<button class="btn pri" id="ck">Check answers</button>`}</div>
+  <p class="how" style="margin-top:18px">Now write one sentence that uses two of these combinations.</p><textarea placeholder="Your sentence…"></textarea>`;
+  if(!done){
+   el.querySelectorAll(".chip").forEach(c=>{const j=+c.dataset.j;
+    c.ondragstart=e=>e.dataTransfer.setData("text/plain",j);
+    c.onclick=e=>{e.stopPropagation();sel=sel===j?null:j;draw()};
+    c.onkeydown=e=>{if(e.key==="Enter")c.click()}});
+   el.querySelectorAll(".slot").forEach(s=>{const i=+s.dataset.i;
+    s.ondragover=e=>{e.preventDefault();s.classList.add("over")};
+    s.ondragleave=()=>s.classList.remove("over");
+    s.ondrop=e=>{e.preventDefault();place(+e.dataTransfer.getData("text/plain"),i)};
+    s.onclick=()=>{if(sel!=null)place(sel,i);else if(slots[i]!=null)unplace(slots[i])};
+    s.onkeydown=e=>{if(e.key==="Enter")s.click()}});
+   const pl=$("#pool",el);pl.ondragover=e=>{e.preventDefault()};pl.ondrop=e=>{e.preventDefault();unplace(+e.dataTransfer.getData("text/plain"))};
+   $("#ck",el).onclick=()=>{done=true;sel=null;draw()};
+  }else $("#re",el).onclick=()=>{slots=pairs.map(()=>null);order=shuffle(order);done=false;draw()};
+ };draw();
+}
+
+/* ===== 3. which expression ===== */
+function guess(el,items){
+ let done=false,vals=items.map(()=>"");
+ const draw=()=>{
+  el.innerHTML=items.map((it,i)=>{
+   const ok=norm(vals[i]).includes(it[1]);const full=null;
+   return `<div class="q"><p>${i+1}. ${esc(it[0])}</p>${done?`<div class="key">${ok?`<span class="ok">✓ ${esc(vals[i])}</span>`:`<span class="bad">${esc(vals[i])||"—"}</span> → <span class="ok">${esc(S.phrases.find(p=>p.core===it[1]||norm(p.p).includes(it[1]))?.p||it[1])}</span>`}</div>`:`<input type="text" data-i="${i}" value="${esc(vals[i])}" placeholder="Type the expression…" autocomplete="off" autocapitalize="off">`}</div>`}).join("")+
+  `<div class="actions">${done?`<span class="score">Score: ${items.filter((it,i)=>norm(vals[i]).includes(it[1])).length} / ${items.length}</span><button class="btn" id="re">Try again</button>`:`<button class="btn pri" id="ck">Check answers</button>`}</div>`;
+  el.querySelectorAll("input").forEach(x=>x.oninput=()=>{vals[+x.dataset.i]=x.value});
+  const ck=$("#ck",el);if(ck)ck.onclick=()=>{done=true;draw()};
+  const re=$("#re",el);if(re)re.onclick=()=>{vals=items.map(()=>"");done=false;draw()};
+ };draw();
+}
+
+/* ===== 4. rewrite (free practice) ===== */
+function rewrite(el,items){
+ el.innerHTML=items.map((it,i)=>`<div class="q"><p>${i+1}. ${esc(it[0])} <b>(${esc(it[1])})</b></p><textarea placeholder="Your version…"></textarea></div>`).join("");
+}
+
+/* ===== router ===== */
+let S=null;
+function route(){
+ const id=location.hash.slice(1)||"home";
+ S=SESSIONS.find(s=>s.id===id);
+ S?session(S):home();
+}
+addEventListener("hashchange",route);route();
+</script>
+</body>
+</html>
